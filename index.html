@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swapnil Art Gallery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 60px;
+    background:#000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#f5c542;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+/* Hero */
+.hero{
+    height:85vh;
+    background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1500");
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.3rem;
+    color:#ddd;
+}
+
+.btn{
+    background:#f5c542;
+    color:black;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    margin-top:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* Gallery */
+.gallery {
+    padding: 80px 50px;
+}
+
+.gallery h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+}
+
+.art-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    align-items: start;
+}
+
+.art-card {
+    background: #1c1c1c;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.art-card:hover {
+    transform: translateY(-10px);
+}
+
+/* IMAGE FIX */
+.art-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.art-card:hover img {
+    transform: scale(1.03);
+}
+
+.art-info {
+    padding: 20px;
+}
+
+.art-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.art-info p {
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #f5c542;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.buy-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #f5c542;
+    color: #000;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background: #ffd95e;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    background:black;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🎨 Swapnil Art</div>
+
+    <ul>
+        <li>#Home</a></li>
+        <li><aallery</a></li>
+        <li><a hrefits</a></li>
+        <li><Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Art That Speaks</h1>
+        <p>Handcrafted Portraits, Sketches & Aesthetic Paintings</p>
+        <button class="btn">View Collection</button>
+    </div>
+</section>
+
+<section class="gallery">
+    <h2>Featured Artworks</h2>
+
+    <div class="art-grid">
+
+        <!-- Portrait -->
+        <div class="art-card">
+            <img src="portrait.jpg" alt="Portrait Artwork">
+
+            <div class="art-info">
+                <h3>Custom Portrait</h3>
+                <p>Hand-drawn realistic portrait.</p>
+                <div class="price">₹3,500</div>
+                <button class="buy-btn"
+onclick="orderArtwork('Custom Portrait','3500')">
+    Buy Now
+</button>
+            </div>
+        </div>
+
+        <!-- Painting -->
+        <div class="art-card">
+            <img src="painting.jpg" alt="Aesthetic Painting">
+
+            <div class="art-info">
+                <h3>Aesthetic Painting</h3>
+                <p>Elegant wall decor artwork.</p>
+                <div class="price">₹4,999</div>
+               <button class="buy-btn"
+onclick="orderArtwork('Aesthetic Painting','4999')">
+    Buy Now
+</button>
+            </div>
+        </div>
+
+        <!-- Sketch -->
+        <div class="art-card">
+            <img src="sketch.jpg" alt="Pencil Sketch">
+
+            <div class="art-info">
+                <h3>Pencil Sketch</h3>
+                <p>Detailed handmade sketch.</p>
+                <div class="price">₹2,000</div>
+                <button class="buy-btn"
+onclick="orderArtwork('Pencil Sketch','2000')">
+    Buy Now
+</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Swapnil Art Gallery | Made with ❤️
+</footer>
+
+<script>
+function orderArtwork(name, price) {
+
+    let phone = "918252226321"; // Replace with your WhatsApp number
+
+    let message =
+`Hello,
+
+I am interested in purchasing:
+
+🎨 Artwork: ${name}
+💰 Price: ₹${price}
+
+Please share more details.`;
+
+    let whatsappUrl =
+`https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank");
+}
+</script>
+
+</body>
+</html>
